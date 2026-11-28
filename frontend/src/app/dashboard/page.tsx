@@ -91,7 +91,7 @@ export default function DashboardPage() {
           {/* Quick Actions */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
             <h2 className="text-base font-semibold mb-3" style={{ color: 'var(--text-secondary)' }}>Quick Actions</h2>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               {quickActions.map((action) => (
                 <Link key={action.href} href={action.href}>
                   <div className="glass-card rounded-xl p-4 h-full group cursor-pointer hover:scale-[1.02] transition-transform">

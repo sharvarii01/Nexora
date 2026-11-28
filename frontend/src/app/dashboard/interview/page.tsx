@@ -131,38 +131,40 @@ export default function InterviewPage() {
 
       {/* Setup */}
       {phase === 'setup' && (
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card rounded-2xl p-6 max-w-2xl">
-          <h2 className="font-semibold mb-5">Configure Your Interview</h2>
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Target Role *</label>
-              <input value={targetRole} onChange={e => setTargetRole(e.target.value)} placeholder="e.g. Software Engineer, Data Analyst"
-                className="w-full px-4 py-2.5 rounded-lg text-sm outline-none"
-                style={{ background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
-                onFocus={e => (e.target.style.borderColor = '#7c3aed')} onBlur={e => (e.target.style.borderColor = 'var(--border)')} />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Target Company (optional)</label>
-              <input value={targetCompany} onChange={e => setTargetCompany(e.target.value)} placeholder="e.g. Google, Amazon, Infosys"
-                className="w-full px-4 py-2.5 rounded-lg text-sm outline-none"
-                style={{ background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
-                onFocus={e => (e.target.style.borderColor = '#7c3aed')} onBlur={e => (e.target.style.borderColor = 'var(--border)')} />
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card rounded-2xl p-6 md:p-8 w-full">
+          <h2 className="font-semibold text-lg mb-6">Configure Your Interview</h2>
+          <div className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Target Role *</label>
+                <input value={targetRole} onChange={e => setTargetRole(e.target.value)} placeholder="e.g. Software Engineer, Data Analyst"
+                  className="w-full px-4 py-2.5 rounded-lg text-sm outline-none"
+                  style={{ background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
+                  onFocus={e => (e.target.style.borderColor = '#7c3aed')} onBlur={e => (e.target.style.borderColor = 'var(--border)')} />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Target Company (optional)</label>
+                <input value={targetCompany} onChange={e => setTargetCompany(e.target.value)} placeholder="e.g. Google, Amazon, Infosys"
+                  className="w-full px-4 py-2.5 rounded-lg text-sm outline-none"
+                  style={{ background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
+                  onFocus={e => (e.target.style.borderColor = '#7c3aed')} onBlur={e => (e.target.style.borderColor = 'var(--border)')} />
+              </div>
             </div>
             <div>
               <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Interview Type</label>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {interviewTypes.map(t => (
                   <button key={t.value} onClick={() => setType(t.value)}
-                    className="p-3 rounded-lg text-left transition-all"
+                    className="p-4 rounded-xl text-left transition-all"
                     style={{ background: type === t.value ? 'rgba(124,58,237,0.15)' : 'rgba(255,255,255,0.03)', border: `1px solid ${type === t.value ? '#7c3aed' : 'var(--border)'}` }}>
-                    <p className="text-sm font-medium">{t.label}</p>
-                    <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{t.desc}</p>
+                    <p className="text-sm font-semibold">{t.label}</p>
+                    <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>{t.desc}</p>
                   </button>
                 ))}
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-4" style={{ color: 'var(--text-secondary)' }}>Interview Preferences</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Interview Preferences</label>
               <div className="flex items-center justify-between p-4 rounded-xl" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)' }}>
                 <div className="flex items-center gap-3">
                   <div className={`p-2 rounded-lg ${isVoiceMode ? 'bg-purple-500/20 text-purple-400' : 'bg-gray-500/20 text-gray-400'}`}>
@@ -179,7 +181,7 @@ export default function InterviewPage() {
                 </button>
               </div>
             </div>
-            <button id="start-interview" onClick={start} disabled={loading} className="btn-primary w-full py-3 flex items-center justify-center gap-2">
+            <button id="start-interview" onClick={start} disabled={loading} className="btn-primary w-full py-3.5 flex items-center justify-center gap-2 font-medium">
               {loading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Starting...</> : <><Play className="w-4 h-4" /> Start Interview</>}
             </button>
           </div>

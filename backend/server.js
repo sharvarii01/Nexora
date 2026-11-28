@@ -53,6 +53,21 @@ app.use(cors({
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// Database connection middleware (ensures DB is connected before handling queries)
+app.use(async (req, res, next) => {
+  if (req.path === '/api/health' || req.path === '/health') return next();
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error('Database connection error:', err.message);
+    return res.status(503).json({
+      success: false,
+      message: err.message || 'Database connection error'
+    });
+  }
+});
+
 // Routes
 app.use('/api/auth', authRoutes);
 

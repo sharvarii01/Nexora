@@ -63,15 +63,13 @@ export default function ResumePage() {
       </div>
 
       {/* Upload Section */}
-      <div className="glass-card rounded-2xl p-6">
-        <div className="grid md:grid-cols-2 gap-4 mb-4">
-          <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Target Role (optional)</label>
-            <input value={targetRole} onChange={e => setTargetRole(e.target.value)} placeholder="e.g. Software Engineer, Data Scientist"
-              className="w-full px-4 py-2.5 rounded-lg text-sm outline-none"
-              style={{ background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
-              onFocus={e => (e.target.style.borderColor = '#7c3aed')} onBlur={e => (e.target.style.borderColor = 'var(--border)')} />
-          </div>
+      <div className="glass-card rounded-2xl p-6 md:p-8">
+        <div className="mb-5">
+          <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Target Role (optional)</label>
+          <input value={targetRole} onChange={e => setTargetRole(e.target.value)} placeholder="e.g. Software Engineer, Data Scientist"
+            className="w-full px-4 py-2.5 rounded-lg text-sm outline-none"
+            style={{ background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
+            onFocus={e => (e.target.style.borderColor = '#7c3aed')} onBlur={e => (e.target.style.borderColor = 'var(--border)')} />
         </div>
         <div {...getRootProps()} className="rounded-xl p-8 text-center cursor-pointer transition-all"
           style={{ border: `2px dashed ${isDragActive ? '#7c3aed' : 'var(--border)'}`, background: isDragActive ? 'rgba(124,58,237,0.08)' : 'rgba(255,255,255,0.02)' }}>

@@ -100,7 +100,7 @@ export default function TrackerPage() {
       {/* Company-wise Tracker */}
       <div>
         <h2 className="font-semibold mb-4 flex items-center gap-2"><Building2 className="w-4 h-4 text-purple-400" /> Company-Wise Preparation</h2>
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
           {companies.map(company => (
             <motion.div key={company.name} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
               className="glass-card rounded-xl p-4 group">
