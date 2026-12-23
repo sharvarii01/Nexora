@@ -14,6 +14,8 @@ const codingRoutes = require('./routes/coding');
 const trackerRoutes = require('./routes/tracker');
 const roadmapRoutes = require('./routes/roadmap');
 const leaderboardRoutes = require('./routes/leaderboard');
+const assistantRoutes = require('./routes/assistant');
+const pdfRoutes = require('./routes/pdf');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -71,28 +73,25 @@ app.use(async (req, res, next) => {
 // Routes
 app.use('/api/auth', authRoutes);
 
-// AI-heavy routes — rate limited to protect Gemini API quota
+// AI-heavy routes — rate limit write/AI requests only (GET list/history calls shouldn't consume quota)
+const isProd = process.env.NODE_ENV === 'production';
 const aiLimiter = rateLimit({
-  windowMs: 60 * 1000,         // 1-minute window
-  max: 10,                      // max 10 requests per window per IP
+  windowMs: 60 * 1000,
+  max: isProd ? 20 : 120,
   standardHeaders: true,
   legacyHeaders: false,
+  skip: (req) => req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS',
   message: { success: false, message: 'Too many requests, please try again in a minute.' },
 });
-const resumeLimiter = rateLimit({
-  windowMs: 60 * 1000,
-  max: 5,                       // resume uploads are expensive — stricter
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Too many resume uploads, please wait before retrying.' },
-});
 
-app.use('/api/resume', resumeLimiter, resumeRoutes);
+app.use('/api/resume', resumeRoutes);
 app.use('/api/interview', aiLimiter, interviewRoutes);
 app.use('/api/roadmap', aiLimiter, roadmapRoutes);
 app.use('/api/coding', aiLimiter, codingRoutes);
 app.use('/api/tracker', trackerRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/assistant', assistantRoutes);
+app.use('/api/pdf', pdfRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

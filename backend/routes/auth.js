@@ -56,8 +56,26 @@ router.get('/me', protect, async (req, res) => {
 // PUT /api/auth/profile
 router.put('/profile', protect, async (req, res) => {
   try {
-    const updates = req.body;
-    delete updates.password;
+    const allowedFields = [
+      'name',
+      'avatar',
+      'targetRole',
+      'targetCompanies',
+      'college',
+      'branch',
+      'graduationYear',
+      'skills',
+      'placementStatus',
+    ];
+    const updates = {};
+    for (const key of allowedFields) {
+      if (req.body[key] !== undefined) {
+        updates[key] = req.body[key];
+      }
+    }
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({ success: false, message: 'No valid profile fields provided' });
+    }
     const user = await User.findByIdAndUpdate(req.user._id, updates, { returnDocument: 'after', runValidators: true });
     res.json({ success: true, user });
   } catch (error) {

@@ -9,7 +9,8 @@
           "backend/config/**",
           "backend/middleware/**",
           "backend/models/**",
-          "backend/routes/**"
+          "backend/routes/**",
+          "backend/services/**"
         ]
       }
     },
