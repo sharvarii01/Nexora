@@ -144,7 +144,11 @@ router.post('/analyze', protect, analyzeLimiter, upload.single('resume'), async 
       if (!isAllowedBlobUrl(candidate)) {
         return res.status(400).json({ success: false, message: 'Invalid storage URL.' });
       }
-      const fetched = await fetch(candidate);
+      const fetched = await fetch(candidate, {
+        headers: process.env.BLOB_READ_WRITE_TOKEN
+          ? { Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}` }
+          : undefined,
+      });
       if (!fetched.ok) {
         return res.status(400).json({ success: false, message: 'Could not download uploaded resume.' });
       }

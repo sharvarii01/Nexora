@@ -370,7 +370,11 @@ router.post('/process', protect, pdfProcessLimiter, upload.single('pdf'), async 
       if (!isAllowedBlobUrl(candidateUrl)) {
         return res.status(400).json({ success: false, message: 'Invalid PDF storage URL.' });
       }
-      const fetched = await fetch(candidateUrl);
+      const fetched = await fetch(candidateUrl, {
+        headers: process.env.BLOB_READ_WRITE_TOKEN
+          ? { Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}` }
+          : undefined,
+      });
       if (!fetched.ok) {
         return res.status(400).json({ success: false, message: 'Could not download uploaded PDF.' });
       }

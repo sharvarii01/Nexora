@@ -224,7 +224,7 @@ export default function PdfSummarizerPage() {
             (window.location.hostname !== "localhost" ? "/api" : "http://localhost:5000/api");
 
           const uploaded = await blobUpload(`pdf-${Date.now()}-${file.name}`, file, {
-            access: "public",
+            access: "private",
             handleUploadUrl: `${base}/pdf/upload-token`,
             headers: token ? { Authorization: `Bearer ${token}` } : undefined,
             onUploadProgress: (p) => {

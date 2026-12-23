@@ -207,7 +207,7 @@ export default function ResumePage() {
           (window.location.hostname !== "localhost" ? "/api" : "http://localhost:5000/api");
 
         const uploaded = await blobUpload(`resume-${Date.now()}-${file.name}`, file, {
-          access: "public",
+          access: "private",
           handleUploadUrl: `${base}/resume/upload-token`,
           headers: token ? { Authorization: `Bearer ${token}` } : undefined,
           onUploadProgress: (p) => setProgress(Math.max(15, Math.min(55, Math.round(p.percentage * 0.55)))),

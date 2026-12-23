@@ -154,7 +154,11 @@ router.post('/extract-image', protect, ocrLimiter, async (req, res) => {
       if (!isAllowedBlobUrl(imageUrl)) {
         return res.status(400).json({ success: false, message: 'Invalid image storage URL.' });
       }
-      const fetched = await fetch(imageUrl);
+      const fetched = await fetch(imageUrl, {
+        headers: process.env.BLOB_READ_WRITE_TOKEN
+          ? { Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}` }
+          : undefined,
+      });
       if (!fetched.ok) {
         return res.status(400).json({ success: false, message: 'Could not download uploaded image.' });
       }

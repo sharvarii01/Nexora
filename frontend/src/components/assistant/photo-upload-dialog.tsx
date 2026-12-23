@@ -267,7 +267,7 @@ export function PhotoUploadDialog({
           const token = typeof window !== "undefined" ? localStorage.getItem("nexora_token") : null;
           const base = process.env.NEXT_PUBLIC_API_URL || (window.location.hostname !== "localhost" ? "/api" : "http://localhost:5000/api");
           const uploaded = await blobUpload(`study-question-${Date.now()}.jpg`, processed.blob, {
-            access: "public",
+            access: "private",
             handleUploadUrl: `${base}/assistant/upload-token`,
             headers: token ? { Authorization: `Bearer ${token}` } : undefined,
           });
